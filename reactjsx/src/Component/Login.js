@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import { handleError, handleSuccess } from '../util';
 import { ToastContainer } from 'react-toastify';
 import {Link} from 'react-router-dom';
+
 const Login = () => {
     const [loginInfo, setLoginInfo] = useState({
         email: '',
@@ -22,8 +23,11 @@ const Login = () => {
 
        
         try {
-            // const url = "http://localhost:3004/api/login";
-            const url = "https://sparkv-server.onrender.com/api/login";
+
+            // const url = "https://sparkv-server.onrender.com/api/login";
+
+            const url = "http://localhost:3004/api/login";
+
             const response = await fetch(url, {
                 method: "POST",
                 headers: {

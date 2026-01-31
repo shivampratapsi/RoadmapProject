@@ -1,10 +1,12 @@
 const UserModel = require('../models/User');
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
+require('dotenv').config();
+
+
 async function loginUser(request, response) {
     try {
-        const { email, password } = request.body;
-
+        const { email, password } = request.body;       
 
         const user = await UserModel.findOne({ email });
         if (!user) {
@@ -16,6 +18,7 @@ async function loginUser(request, response) {
 
       
         const isPasswordValid = await bcrypt.compare(password, user.password);
+        
         if (!isPasswordValid) {
             return response.status(401).json({
                 message: "Invalid credentials",
@@ -38,10 +41,9 @@ async function loginUser(request, response) {
             email,
             name:user.name
          })
-       
-    
 
-    } catch (error) {
+    } 
+    catch (error) {
         console.error('Login Error:', error);
         return response.status(500).json({
             message: error.message || "An error occurred during login",

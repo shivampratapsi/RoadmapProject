@@ -47,7 +47,7 @@ async function registerUser(request, response) {
     } catch (error) {
         console.error('Error during registration:', error);
         return response.status(500).json({
-            message: error.message || "An error occurred during registration",
+            message:  "An error occurred during registration",
             error: true
         });
     }

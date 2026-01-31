@@ -1,10 +1,12 @@
-import React, { useState } from 'react'
+import  { useState } from 'react'
 import 'bootstrap/dist/css/bootstrap.min.css'; 
-import { ToastContainer, toast } from 'react-toastify';
+import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { handleError, handleSuccess } from '../util';
 import { useNavigate } from 'react-router-dom';
 import {Link} from 'react-router-dom';
+
+
 const SignUp = () => {
     const [signupInfo, setSignInfo] = useState({
         name: '',
@@ -13,8 +15,50 @@ const SignUp = () => {
         confirmpassword: ''
     });
     const navigate = useNavigate();
+    
+//     const validateEmail = (email, res) => {
+//     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    
+//     // 1. First, check basic syntax
+//     if (!emailRegex.test(email)) {
+//         return res.status(400).json({ message: "Invalid email format! 🙅🏻" });
+//     }
+
+//     const validDomains = [
+//         "@gmail.com", "@yahoo.com", "@outlook.com", "@hotmail.com", 
+//         "@icloud.com", "@protonmail.com", "@zoho.com", "@mail.com", "@gla.ac.in"
+//     ];
+
+//     // 2. Check domain (case-insensitive)
+//     const lowerEmail = email.toLowerCase();
+//     const domainCheck = validDomains.some(domain => lowerEmail.endsWith(domain));
+
+//     if (!domainCheck) {
+//         console.log("Domain not permitted! 🙅🏻");
+//         return res.status(400).json({ message: "Kindly use valid domains for registration! 🙅🏻" });
+//     }
+
+//     return true; // Email is fully valid
+// };
+
     const validateEmail = (email) => {
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    //       const validDomains = [
+    //     "@gmail.com",
+    //     "@yahoo.com",
+    //     "@outlook.com",
+    //     "@hotmail.com",
+    //     "@icloud.com",
+    //     "@protonmail.com",
+    //     "@zoho.com",
+    //     "@mail.com",
+    //     "@gla.ac.in"
+    // ];
+    //  const domainCheck = validDomains.some(domain => email.endsWith(domain));
+    // if (!domainCheck) {
+    //     console.log("Not permit other domains ! 🙅🏻");
+    //     return res.status(400).json({ message: "Kindly use valid domains for registration! 🙅🏻" });
+    // }
         return emailRegex.test(email);
     };
     const validatePassword = (password) => {
@@ -45,6 +89,7 @@ const SignUp = () => {
     const handleSignup = async (e) => {
         e.preventDefault();
         const { name, email, password, confirmpassword } = signupInfo;
+
         if (!name || !email || !password || !confirmpassword) {
             return handleError('Name, email, and passwords are required');
         }
@@ -60,7 +105,10 @@ const SignUp = () => {
         }
         try {
             // const url = "http://localhost:3004/api/signup";
-            const url = "https://sparkv-server.onrender.com/api/signup";
+            // const url = "https://sparkv-server.onrender.com/api/signup";
+            
+
+            const url = "http://localhost:3004/api/signup";
             const response = await fetch(url, {
                 method: "POST",
                 headers: {
@@ -71,7 +119,7 @@ const SignUp = () => {
 
             if (!response.ok) {
                 const errorResponse = await response.json();
-                throw new Error(errorResponse.message || 'An error occurred');
+                throw new Error(errorResponse.message || 'An error occurred in signup file');
             }
 
             const result = await response.json();

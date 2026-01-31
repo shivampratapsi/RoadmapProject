@@ -1,4 +1,3 @@
-import React from 'react'
 import { topics, videos } from '../Data/cpp'
 import Navbar from './Navbar'
 

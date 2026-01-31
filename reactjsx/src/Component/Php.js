@@ -1,7 +1,4 @@
 
-
-import React from 'react';
-
 import Navbar from './Navbar';
 import { topics, videos } from '../Data/php';
 

@@ -1,4 +1,3 @@
-import React from 'react';
 import { css, videos } from '../Data/Css';
 import Navbar from './Navbar';
 

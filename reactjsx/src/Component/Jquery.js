@@ -1,4 +1,3 @@
-import React from 'react'
 import { topics, videos } from '../Data/jquey'
 import Navbar from './Navbar'
 

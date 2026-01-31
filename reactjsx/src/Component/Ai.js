@@ -1,6 +1,6 @@
-import React, { useEffect } from 'react';
+import  { useEffect } from 'react';
 import Navbar from './Navbar';
-import {Link} from 'react-router-dom';
+
 const Ai = () => {
   useEffect(() => {
 
@@ -62,7 +62,7 @@ const Ai = () => {
       await answer();
     };
 
-    const answer = async () => {
+    const answer = async () => {  
       const User = document.getElementById("input_name").value;
       const age = document.getElementById("input_age").value;
       const level = document.getElementById("input_level").value;
@@ -72,20 +72,26 @@ const Ai = () => {
       // const User = "Rana";
       document.getElementById("output_prompt").textContent = "Typing...";
       document.getElementById("input_prompt").value = "";
+      
       if (validateDetails(User,age,days,language,question) == true) {
         document.getElementById("output_prompt").textContent = "Typing...";
+
+
       try {
-        // const response = await fetch("http://localhost:3004/ai/ans", {
-        const response = await fetch("https://sparkv-server.onrender.com/ai/ans", {
+        const response = await fetch("http://localhost:3004/ai", {
+
+        // const response = await fetch("https://sparkv-server.onrender.com/ai/ans", {
           method: "POST",
           headers: {
-
             "Content-Type": "application/json",
           },
           body: JSON.stringify({ name: User, age: age, level: level, days: days, language:language, problem: question }),
         });
+
         const data = await response.json();
+
         document.getElementById("output_prompt").innerHTML = formatMarkdown(data.letter);
+
         addToHistory(question);
       } catch (error) {
         console.error("Error:", error);
@@ -105,6 +111,8 @@ const Ai = () => {
     };
   }, []);
 
+  
+  
   return (
     <div className="">
       <div className="aiPage">

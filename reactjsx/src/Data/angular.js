@@ -655,7 +655,7 @@ export const topics = [
             "https://www.w3.org/WAI/WCAG21/quickref/"
         ]
     }
-    // Add more topics as needed
+   
 ];
 
 export const videos = [

@@ -568,7 +568,8 @@ div.borderXwidth a:hover:after {
   text-align: center;
   padding: 10px 20px;
   font-size: 14px;
-  position: relative;
+  position: fixed;
+  /* relative thi pehle */
   bottom: 0;
   width: 100%;
 }
@@ -1494,11 +1495,11 @@ a {
   width: 50%;
   border-radius: 40px;
   padding: 30px;
-  transition: all .3s ease-in;
+  transition: all .2s ease-in;
 }
 
 .why img:hover {
-  scale: 1.02;
+  scale: 1.04;
 }
 
 .vision {
@@ -1515,7 +1516,7 @@ a {
 }
 
 .vision div:hover {
-  scale: 1.02;
+  scale: 1.07;
 }
 
 .vision img {
@@ -1523,11 +1524,11 @@ a {
   height: 420px;
   border-radius: 40px;
   padding: 30px;
-  transition: all .3s ease-in;
+  transition: all .2s ease-in;
 }
 
 .vision img:hover {
-  scale: 1.02;
+  scale: 1.07;
 }
 
 /* .vision h2 {
@@ -1923,6 +1924,7 @@ a {
     height: 35vh;
     overflow-y: auto;
     margin-bottom: 1rem;
+    color: blanchedalmond;
 }
 
 /* Scrol bar */

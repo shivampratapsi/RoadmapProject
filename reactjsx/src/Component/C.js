@@ -1,5 +1,3 @@
-import React from 'react';
-
 import Navbar from './Navbar';
 import { topics, videos } from '../Data/C';
 
@@ -17,11 +15,13 @@ const C = () => {
               <a className="anchorTag" href={`#video${video.id}`}>{video.topic}</a>
             </div>
           ))}
+
           {topics.map((item) => (
             <div key={item.id} className="sidebardiv">
               <a className="anchorTag" href={`#${item.id}`}>{item.topic}</a>
             </div>
           ))}
+          
         </div>
         <div className="content">
           {videos.map(video => (

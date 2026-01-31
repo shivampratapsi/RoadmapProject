@@ -1,5 +1,5 @@
 // routes.js
-import { createBrowserRouter, useNavigate } from "react-router-dom";
+import { createBrowserRouter } from "react-router-dom";
 import App from "../App";
 import Homepage from "../Component/Homepage";
 import Language from "../Component/Language";
@@ -36,7 +36,6 @@ import Json from "../Component/Json";
 import LandingPage from "../Component/Landingpage";
 import Angular from "../Component/Angular";
 import About from "../Component/About";
-import React, { useEffect, useState } from 'react';
 import Ai from "../Component/Ai";
 
 
@@ -47,7 +46,7 @@ const router = createBrowserRouter([
     path: "/",
     element: <App />,
     children: [
-      {
+      { 
         path: "signup",
         element: <SignUp />
       }, {
@@ -175,5 +174,6 @@ const router = createBrowserRouter([
     ]
   }
 ]);
+
 
 export default router;

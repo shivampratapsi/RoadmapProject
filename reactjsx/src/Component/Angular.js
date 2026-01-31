@@ -1,5 +1,3 @@
-import React from 'react';
-
 import Navbar from './Navbar';
 import { topics, videos } from '../Data/angular';
 
@@ -12,11 +10,13 @@ const Angular= () => {
         <div className="sidebar">
           <div className='langname' style={{color:'aqua'}}><h1>ANGULAR</h1></div>
           <div className="Topics"><h3 style={{color:'grey'}}>TOPICS</h3></div>
+          
           {videos.map((video) => (
             <div key={video.id} className="sidebardiv">
               <a className="anchorTag" href={`#video${video.id}`}>{video.topic}</a>
             </div>
           ))}
+
           {topics.map((item) => (
             <div key={item.id} className="sidebardiv">
               <a className="anchorTag" href={`#${item.id}`}>{item.topic}</a>
